@@ -1,32 +1,26 @@
 <?php
-    class db {
-        public $conexion;
+    class usuarioModelo {
+
+        private $db;
+        private $resultado;
 
         public function __construct()
         {
-            $dsn="mysql:host=localhost;dbname=dbmvc";
-            $usuario="root";
-            $clave = "";
-            $this->conexion = new PDO($dsn,$usuario,$clave);
+            require_once("modelo/conectar.php");
+            $this->db=Conectar::conexion();
+            $this->resultado = array();
+
         }
 
         public function leer_tabla($tabla) {
-            $resultado= array();
-            $contador = 0;
-
             $consulta = "Select * from $tabla";
-            $query=$this->conexion->query($consulta);
+            $query=$this->db->query($consulta);
 
-            while ($registro = $query->fetch()) {
-                $resultado[$contador]=$registro;
-                $contador++;
+            while ($registro = $query->fetch(PDO::FETCH_ASSOC)) {
+                $this->resultado[] = $registro;
             }
             // var_dump($resultado);
-            return $resultado;
-
+            return $this->resultado;
         }
-
     }
-
-
 ?>
